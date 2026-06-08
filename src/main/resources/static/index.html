@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReWear | Sustainable Fashion Swap Marketplace</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Re<span>Wear</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Browse Marketplace</a>
+                    </li>
+                </ul>
+                <!-- Dynamically populated login/logout info -->
+                <div id="nav-auth-section">
+                    <!-- Loaded dynamically via auth.js -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-shape"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="hero-title">Revamp Your Closet Sustainably.</h1>
+                    <p class="hero-subtitle">ReWear is the leading zero-payment marketplace where fashion lovers swap clothes directly or redeem them with points. Trade what you don't wear for style you'll love!</p>
+                    <div class="d-flex gap-3">
+                        <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#signupModal">Start Swapping</button>
+                        <a href="#marketplace-anchor" class="btn btn-secondary-custom">Browse Items</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-none d-lg-block text-center">
+                    <img src="https://images.unsplash.com/photo-1540221652346-e5dd6b50f3e7?q=80&w=800&auto=format&fit=crop" alt="Clothes on Rack" class="img-fluid rounded-3 shadow-lg float-img" style="max-height: 450px; object-fit: cover; width: 85%;">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Carousel Section -->
+    <section class="py-5 bg-light border-top border-bottom">
+        <div class="container">
+            <h2 class="text-center mb-4 fw-extrabold font-heading">Featured Swap Options</h2>
+            <div id="featuredCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner" id="carousel-items-container">
+                    <!-- Dynamically populated via marketplace.js -->
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#featuredCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#featuredCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Step Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 font-heading">How ReWear Works</h2>
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="step-number">1</div>
+                    <h5 class="fw-bold">Upload Your Clothes</h5>
+                    <p class="text-muted">Take high-quality photos of garments you no longer wear. Specify size, condition, and value.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-number">2</div>
+                    <h5 class="fw-bold">Find a Swap or Redeem</h5>
+                    <p class="text-muted">Browse clothes from other users. Swap items directly, or redeem listings using your point balance.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="step-number">3</div>
+                    <h5 class="fw-bold">Renew & Recycle</h5>
+                    <p class="text-muted">Ship or meet up to swap items! Reduce fashion landfill waste while keeping your closet fresh.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketplace Anchor -->
+    <div id="marketplace-anchor"></div>
+
+    <!-- Marketplace Grid Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center mb-4">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <h2 class="font-heading mb-1">Explore Marketplace</h2>
+                    <p class="text-muted mb-0">Browse through thousands of approved circular garments.</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="input-group rounded-pill overflow-hidden border">
+                        <input type="text" class="form-control border-0 py-2 ps-3" placeholder="Search by title, size, tags..." id="search-input">
+                        <span class="input-group-text bg-white border-0pe-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="text-muted" viewBox="0 0 16 16">
+                              <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"/>
+                            </svg>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories Buttons -->
+            <div class="d-flex flex-wrap gap-2 mb-4 justify-content-center">
+                <button class="btn btn-primary-custom category-filter-btn active" data-category="All">All Items</button>
+                <button class="btn btn-outline-secondary category-filter-btn" data-category="Tops">Tops</button>
+                <button class="btn btn-outline-secondary category-filter-btn" data-category="Bottoms">Bottoms</button>
+                <button class="btn btn-outline-secondary category-filter-btn" data-category="Outerwear">Outerwear</button>
+                <button class="btn btn-outline-secondary category-filter-btn" data-category="Shoes">Shoes</button>
+                <button class="btn btn-outline-secondary category-filter-btn" data-category="Accessories">Accessories</button>
+            </div>
+
+            <!-- Grid -->
+            <div class="row" id="marketplace-grid">
+                <!-- Dynamically populated by marketplace.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sign Up Modal -->
+    <div class="modal fade" id="signupModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title font-heading fw-bold fs-4 text-primary-dark">Create Your Account</h5>
+                    <button type="button" class="btn-close" data-bs-design="modal" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body py-4">
+                    <form id="signupForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-uppercase">Username</label>
+                            <input type="text" class="form-control form-control-custom" id="signup-username" required placeholder="e.g. fashionfan">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-uppercase">Email address</label>
+                            <input type="email" class="form-control form-control-custom" id="signup-email" required placeholder="name@example.com">
+                            <div class="form-text">Admins use email ending with @rewear.admin</div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small text-uppercase">Password</label>
+                            <input type="password" class="form-control form-control-custom" id="signup-password" required placeholder="Min 6 characters">
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom w-100 py-3">Sign Up</button>
+                    </form>
+                    <p class="text-center mt-3 mb-0 small text-muted">Already have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal" class="fw-bold text-primary">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title font-heading fw-bold fs-4 text-primary-dark">Welcome Back</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body py-4">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-uppercase">Username or Email</label>
+                            <input type="text" class="form-control form-control-custom" id="login-username" required placeholder="Username or email">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold small text-uppercase">Password</label>
+                            <input type="password" class="form-control form-control-custom" id="login-password" required placeholder="Your password">
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom w-100 py-3">Login</button>
+                    </form>
+                    <p class="text-center mt-3 mb-0 small text-muted">Don't have an account? <a href="#" data-bs-toggle="modal" data-bs-target="#signupModal" data-bs-dismiss="modal" class="fw-bold text-primary">Join Now</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-5">
+        <div class="container text-center">
+            <h4 class="font-heading fw-bold mb-3 text-white">ReWear Marketplace</h4>
+            <p class="text-muted small">Promoting sustainable fashion, zero-payment exchanges, and textile waste reductions.</p>
+            <hr class="border-secondary my-4">
+            <p class="mb-0 text-muted small">&copy; 2026 ReWear Platform. Crafted for a greener tomorrow.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/marketplace.js"></script>
+    
+    <!-- Handling Form Submits directly in JS for modals -->
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('signup-username').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+
+            try {
+                const response = await fetch('/api/auth/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                if (response.ok) {
+                    alert("Account registered successfully! Please login with your details.");
+                    const modalEl = document.getElementById('signupModal');
+                    const modal = bootstrap.Modal.getInstance(modalEl);
+                    modal.hide();
+                    
+                    const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+                    loginModal.show();
+                } else {
+                    const error = await response.json();
+                    alert("Registration failed: " + (error.error || "Unknown error"));
+                }
+            } catch (err) {
+                console.error(err);
+                alert("An error occurred during registration.");
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const usernameOrEmail = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ usernameOrEmail, password })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    saveToken(data.accessToken);
+                    
+                    // Fetch user info and redirect
+                    const user = await fetchCurrentUser();
+                    if (user) {
+                        alert("Logged in successfully!");
+                        window.location.reload();
+                    }
+                } else {
+                    const error = await response.json();
+                    alert("Login failed: " + (error.error || "Invalid username or password"));
+                }
+            } catch (err) {
+                console.error(err);
+                alert("An error occurred during login.");
+            }
+        });
+    </script>
+</body>
+</html>

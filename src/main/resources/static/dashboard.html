@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReWear | User Dashboard</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Re<span>Wear</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Browse Marketplace</a>
+                    </li>
+                </ul>
+                <div id="nav-auth-section">
+                    <!-- Loaded dynamically via auth.js -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Body -->
+    <main class="container py-5">
+        <!-- Dashboard Header Card -->
+        <div class="dashboard-header">
+            <div class="row align-items-center">
+                <div class="col-md-8 text-center text-md-start">
+                    <span class="badge bg-light text-primary-dark font-heading fw-bold mb-2 text-uppercase px-3 py-2">My Profile</span>
+                    <h1 class="text-white fw-bold mb-1" id="profile-username">Loading...</h1>
+                    <p class="text-white-50 mb-0" id="profile-email">Loading...</p>
+                </div>
+                <div class="col-md-4 text-center text-md-end mt-4 mt-md-0">
+                    <small class="text-white-50 d-block text-uppercase small font-heading">Points Balance</small>
+                    <span class="fs-2 fw-extrabold text-white font-heading d-block" id="profile-points">0 Points</span>
+                    <button class="btn btn-primary-custom mt-2" data-bs-toggle="modal" data-bs-target="#addItemModal">List New Item</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Controls -->
+        <ul class="nav nav-tabs dashboard-tab-nav" id="dashboardTabs" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active" id="inventory-tab" data-bs-toggle="tab" data-bs-target="#inventory" type="button" role="tab">My Inventory</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="received-tab" data-bs-toggle="tab" data-bs-target="#received" type="button" role="tab">Received Swaps</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="sent-tab" data-bs-toggle="tab" data-bs-target="#sent" type="button" role="tab">Sent Requests</button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link" id="transactions-tab" data-bs-toggle="tab" data-bs-target="#transactions-pane" type="button" role="tab">Point History</button>
+            </li>
+        </ul>
+
+        <!-- Tab Contents -->
+        <div class="tab-content" id="dashboardTabsContent">
+            <!-- Inventory Tab -->
+            <div class="tab-pane fade show active" id="inventory" role="tabpanel">
+                <div class="row" id="inventory-list">
+                    <!-- Dynamically populated by dashboard.js -->
+                    <div class="text-center py-5">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Received Swaps Tab -->
+            <div class="tab-pane fade" id="received" role="tabpanel">
+                <div class="table-responsive">
+                    <table class="table table-custom align-middle">
+                        <thead>
+                            <tr>
+                                <th>Proposed By</th>
+                                <th>Your Garment</th>
+                                <th>Offered Garment</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="received-requests-body">
+                            <!-- Dynamically populated by dashboard.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sent Swaps Tab -->
+            <div class="tab-pane fade" id="sent" role="tabpanel">
+                <div class="table-responsive">
+                    <table class="table table-custom align-middle">
+                        <thead>
+                            <tr>
+                                <th>Garment Owner</th>
+                                <th>Requested Garment</th>
+                                <th>Offered Garment</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sent-requests-body">
+                            <!-- Dynamically populated by dashboard.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Point Transactions History Tab -->
+            <div class="tab-pane fade" id="transactions-pane" role="tabpanel">
+                <div class="card card-custom p-4">
+                    <h4 class="font-heading fw-bold mb-3">Points Ledger</h4>
+                    <ul class="list-group list-group-flush" id="transaction-history">
+                        <!-- Dynamically populated by dashboard.js -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Upload Item Modal -->
+    <div class="modal fade" id="addItemModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title font-heading fw-bold fs-4 text-primary-dark">List a Garment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="addItemForm" enctype="multipart/form-data">
+                    <div class="modal-body py-4">
+                        <div class="row g-3">
+                            <!-- Left Column -->
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-uppercase">Title / Name</label>
+                                    <input type="text" class="form-control form-control-custom" name="title" required placeholder="e.g. Levi's Denim Jacket">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-uppercase">Description</label>
+                                    <textarea class="form-control form-control-custom" name="description" rows="3" placeholder="Tell us about the fit, wear, history..."></textarea>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <label class="form-label fw-bold small text-uppercase">Category</label>
+                                        <select class="form-select form-control-custom" name="category" required>
+                                            <option value="Tops">Tops</option>
+                                            <option value="Bottoms">Bottoms</option>
+                                            <option value="Outerwear">Outerwear</option>
+                                            <option value="Shoes">Shoes</option>
+                                            <option value="Accessories">Accessories</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label fw-bold small text-uppercase">Style Type</label>
+                                        <input type="text" class="form-control form-control-custom" name="type" required placeholder="e.g. Casual, Vintage">
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-4">
+                                        <label class="form-label fw-bold small text-uppercase">Size</label>
+                                        <select class="form-select form-control-custom" name="size" required>
+                                            <option value="XS">XS</option>
+                                            <option value="S">S</option>
+                                            <option value="M">M</option>
+                                            <option value="L">L</option>
+                                            <option value="XL">XL</option>
+                                            <option value="XXL">XXL</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label fw-bold small text-uppercase">Condition</label>
+                                        <select class="form-select form-control-custom" name="conditionInfo" required>
+                                            <option value="New">New with Tags</option>
+                                            <option value="Like New">Like New</option>
+                                            <option value="Good">Good</option>
+                                            <option value="Fair">Fair</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label fw-bold small text-uppercase">Points Value</label>
+                                        <input type="number" class="form-control form-control-custom" name="pointsValue" required value="100" min="10">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-uppercase">Tags (Comma-separated)</label>
+                                    <input type="text" class="form-control form-control-custom" name="tags" placeholder="vintage, denim, summer">
+                                </div>
+                            </div>
+                            
+                            <!-- Right Column -->
+                            <div class="col-md-6">
+                                <div class="card p-3 bg-light border-0 mb-3 rounded-3">
+                                    <h6 class="fw-bold mb-2 text-primary-dark font-heading">Target Swap Preference</h6>
+                                    <div class="row g-2">
+                                        <div class="col-6">
+                                            <label class="form-label small text-uppercase">Wanted Category</label>
+                                            <select class="form-select form-control-custom" name="wantedCategory">
+                                                <option value="Any">Any Category</option>
+                                                <option value="Tops">Tops</option>
+                                                <option value="Bottoms">Bottoms</option>
+                                                <option value="Outerwear">Outerwear</option>
+                                                <option value="Shoes">Shoes</option>
+                                                <option value="Accessories">Accessories</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label small text-uppercase">Wanted Size</label>
+                                            <select class="form-select form-control-custom" name="wantedSize">
+                                                <option value="Any">Any Size</option>
+                                                <option value="XS">XS</option>
+                                                <option value="S">S</option>
+                                                <option value="M">M</option>
+                                                <option value="L">L</option>
+                                                <option value="XL">XL</option>
+                                                <option value="XXL">XXL</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-text mt-2">These preferences feed our direct barter recommendation algorithm!</div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold small text-uppercase">Garment Image</label>
+                                    <div class="upload-dropzone">
+                                        <input type="file" id="imageFile" name="imageFile" class="d-none" accept="image/*" required>
+                                        <label for="imageFile" class="mb-0 cursor-pointer w-100 h-100 d-block">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="text-muted mb-2" viewBox="0 0 16 16">
+                                                <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
+                                                <path d="M7.646 1.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1-.708.708L8.5 2.707V11.5a.5.5 0 0 1-1 0V2.707L5.354 4.854a.5.5 0 1 1-.708-.708l3-3z"/>
+                                            </svg>
+                                            <span class="d-block text-muted small fw-bold">Click here to upload garment image</span>
+                                        </label>
+                                    </div>
+                                    <div class="preview-container text-center d-none" id="previewContainer">
+                                        <img src="#" id="imagePreview" alt="Preview Image" class="img-fluid border shadow-sm">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 pt-0">
+                        <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary-custom rounded-pill px-4">Submit Listing</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Swap Recommendation Matches Modal -->
+    <div class="modal fade" id="matchesModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title font-heading fw-bold fs-4 text-primary-dark">Direct Swap Matches</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body py-4" id="matchesModalBody">
+                    <!-- Dynamically populated by dashboard.js -->
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-5">
+        <div class="container text-center">
+            <h4 class="font-heading fw-bold mb-3 text-white">ReWear Marketplace</h4>
+            <p class="text-muted small">Promoting sustainable fashion, zero-payment exchanges, and textile waste reductions.</p>
+            <hr class="border-secondary my-4">
+            <p class="mb-0 text-muted small">&copy; 2026 ReWear Platform. Crafted for a greener tomorrow.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
